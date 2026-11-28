@@ -5,7 +5,8 @@ Dua lapis validasi:
 2. **DataFrame-level (Pandera)** — dipakai pipeline ETL untuk menjamin panel final konsisten.
 
 Format kanonik data adalah **long format**:
-    kode_wilayah | tahun | indikator | nilai | satuan | sumber | url_sumber | diambil_pada | is_imputed
+    kode_wilayah | tahun | indikator | nilai | satuan | sumber
+    | url_sumber | diambil_pada | is_imputed
 """
 
 from __future__ import annotations

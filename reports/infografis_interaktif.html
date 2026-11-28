@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografis Interaktif: Kenapa Pasar Tradisional Pasuruan Makin Sepi? (2013–2025)</title>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --error: #dc2626;
+      --warning: #d97706;
+      --success: #0f766e;
+      --accent: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --error: #f87171;
+        --warning: #fbbf24;
+        --success: #2dd4bf;
+        --accent: #a78bfa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.5;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    .card-sm { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .inner-box { background: var(--background); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted-foreground); }
+    .badge-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    h1 { margin: 0; font-size: 24px; line-height: 1.25; }
+    h2 { margin: 0; font-size: 16px; line-height: 1.35; }
+    p { margin: 0; }
+    .muted { color: var(--muted-foreground); }
+    .small { font-size: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+    .kpi-val { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .btn { cursor: pointer; font-size: 12px; font-weight: 600; padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); transition: 0.15s; }
+    .btn:hover { opacity: 0.9; }
+    .btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .hidden { display: none !important; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .canvas-wrap { position: relative; width: 100%; margin: 10px 0; }
+    #prophetCanvas { width: 100%; height: 330px; display: block; }
+    #chartTooltip {
+      position: absolute; pointer-events: none; z-index: 10;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted-foreground); padding-top: 10px; border-top: 1px solid var(--border); }
+    .bar-track { width: 100%; height: 11px; border-radius: 999px; background: var(--background); border: 1px solid var(--border); overflow: hidden; margin: 5px 0; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    input[type="search"] {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--background); color: var(--foreground); font-size: 12px; width: 260px; max-width: 100%;
+    }
+    .kec-scroll { max-height: 430px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+    .kec-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--background); }
+    .pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+    .policy-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--background); cursor: pointer; }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="badges">
+        <span class="badge badge-primary">Data Resmi BPS 2013–2025</span>
+        <span class="badge">Kabupaten &amp; Kota Pasuruan</span>
+        <span class="badge">Ramalan Tren Facebook Prophet</span>
+      </div>
+      <h1>Kenapa Pasar Tradisional di Pasuruan Makin Sepi?</h1>
+      <p class="muted" style="margin-top: 8px; font-size: 14px;">
+        Ringkasan 10 tahun perjalanan pasar rakyat di <strong>Kabupaten Pasuruan</strong> dan <strong>Kota Pasuruan</strong> dengan bahasa sehari-hari.
+        Bandingkan kondisi nyata dengan perkiraan <em>&ldquo;bagaimana jadinya jika tidak pernah ada COVID-19&rdquo;</em>, lihat 4 penyebab utamanya, lalu cek kondisi kecamatan Anda pada peta Zona Merah 2025.
+      </p>
+    </header>
+
+    <section class="grid-4">
+      <div class="card-sm">
+        <div class="kpi-lbl" style="color: var(--error)">Ekonomi Dagang Hilang</div>
+        <div class="kpi-val">Rp 9,08 Triliun</div>
+        <p class="small muted">Selisih kerugian sejak COVID-19 (2020–2025): Kab. Rp 7,91 T + Kota Rp 1,16 T.</p>
+      </div>
+      <div class="card-sm">
+        <div class="kpi-lbl" style="color: var(--warning)">Pedagang Los Berkurang</div>
+        <div class="kpi-val">Turun 32% (-363 Org)</div>
+        <p class="small muted">4 pasar utama Kota Pasuruan: 1.147 (2020) jadi 784 org (2025) &mdash; <strong>-48% dari tren normal</strong>!</p>
+      </div>
+      <div class="card-sm">
+        <div class="kpi-lbl" style="color: var(--primary)">Minimarket Kalahkan Pasar</div>
+        <div class="kpi-val">412 vs 150 Pasar</div>
+        <p class="small muted">Data 2025: Kab. 334 minimarket vs 138 pasar (2,4&times;). Kota <strong>78 vs 12 pasar (6,5&times;)</strong>!</p>
+      </div>
+      <div class="card-sm">
+        <div class="kpi-lbl" style="color: var(--accent)">Warga Pindah ke Online</div>
+        <div class="kpi-val">9 dari 10 Rumah</div>
+        <p class="small muted">93% rumah Kota &amp; 85% Kab. berinternet. <strong>1 dari 3 perempuan</strong> Kota Pasuruan belanja online!</p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" data-tab="cerita" class="btn tab-btn active">1. Cerita 10 Tahun &amp; COVID-19</button>
+      <button type="button" data-tab="penyebab" class="btn tab-btn">2. 4 Penyebab Pasar Sepi</button>
+      <button type="button" data-tab="kecamatan" class="btn tab-btn">3. Cek Kecamatan Anda (28 Wilayah)</button>
+      <button type="button" data-tab="solusi" class="btn tab-btn">4. Solusi &amp; Ramalan 2029</button>
+    </nav>
+
+    <section id="panel-cerita" class="tab-panel" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="grid-3">
+        <div class="card-sm">
+          <div class="kpi-lbl" style="color: var(--success)">BABAK 1 &middot; 2013–2019 (SEBELUM CORONA)</div>
+          <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Pasar Masih Ramai &amp; Tumbuh</div>
+          <p class="small muted">Perputaran dagang naik terus sekitar <strong>6% tiap tahun</strong>. Pedagang di 4 pasar utama Kota Pasuruan ikut bertambah hingga 3.086 orang.</p>
+        </div>
+        <div class="card-sm">
+          <div class="kpi-lbl" style="color: var(--error)">BABAK 2 &middot; 2020–2021 (PUNCAK COVID-19)</div>
+          <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Pukulan Terbesar (~77% Penyebab Awal!)</div>
+          <p class="small muted">PSBB &amp; PPKM membuat pasar mendadak sepi. Ekonomi dagang jatuh <strong>-9,35%</strong>, retribusi Kab. anjlok <strong>-42%</strong>, dan <strong>200 pedagang los</strong> hilang dalam setahun!</p>
+        </div>
+        <div class="card-sm">
+          <div class="kpi-lbl" style="color: var(--warning)">BABAK 3 &middot; 2022–2029 (PASCA PANDEMI)</div>
+          <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Pembeli Terlanjur Pindah, Sulit Pulih</div>
+          <p class="small muted">Pandemi usai, tapi warga terlanjur nyaman belanja online &amp; ke minimarket. Jika dibiarkan, tahun 2029 pedagang los bisa tersisa <strong>~465 orang</strong>!</p>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="row-between">
+          <div>
+            <h2 id="chart-title">Perputaran Ekonomi Dagang Kabupaten Pasuruan</h2>
+            <p id="chart-sub" class="small muted">Arahkan kursor ke titik grafik untuk melihat angka tiap tahun</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" data-series="kab_dagang" class="btn series-btn active">Dagang Kab.</button>
+            <button type="button" data-series="kota_dagang" class="btn series-btn">Dagang Kota</button>
+            <button type="button" data-series="kota_los" class="btn series-btn">Pedagang Los</button>
+            <button type="button" data-series="kota_total" class="btn series-btn">Semua Pedagang</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="prophetCanvas"></canvas>
+          <div id="chartTooltip" class="hidden"></div>
+        </div>
+        <div class="legend">
+          <span>&#9473; Kenyataan (Data BPS)</span>
+          <span>&#9476; Seharusnya (Tanpa COVID-19)</span>
+          <span style="color: var(--error)">&#9632; Kerugian / Hilang karena Pandemi</span>
+          <span style="color: var(--warning)">&#8943; Ramalan Prophet (2026–2029)</span>
+        </div>
+        <div id="series-insight" class="inner-box small"></div>
+      </div>
+
+      <div class="card-sm">
+        <div class="kpi-lbl" style="color: var(--primary)">SEKILAS INFO: APA ITU METODE FACEBOOK PROPHET?</div>
+        <p class="small muted">
+          Bayangkan Anda melihat catatan penjualan warung selama 7 tahun sebelum Corona (2013–2019) yang selalu naik teratur.
+          <strong>Facebook Prophet</strong> menarik garis kebiasaan normal tersebut ke depan (garis putus-putus), lalu membandingkannya dengan kenyataan saat COVID-19 datang (garis penuh).
+          Dari selisih keduanya, kita bisa menghitung secara akurat seberapa besar kerugian akibat pandemi (akurasi model <strong>98%–99,7%</strong>) sekaligus meramalkan arah pasar hingga 2029 jika tidak ada perbaikan.
+        </p>
+      </div>
+    </section>
+
+    <section id="panel-penyebab" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="row-between">
+          <div>
+            <h2>Kenapa Pasar Sepi? Bedakan Pukulan Awal vs Penggerus 10 Tahun</h2>
+            <p class="small muted">Klik tombol di samping untuk membandingkan penyebab saat puncak Corona vs 10 tahun penuh</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" data-mode="akut" class="btn cause-btn active">Saat Puncak COVID (2020–21)</button>
+            <button type="button" data-mode="dekade" class="btn cause-btn">Sepanjang 10 Tahun (2014–25)</button>
+          </div>
+        </div>
+        <div id="cause-bars" style="display:flex; flex-direction:column; gap:12px;"></div>
+        <div id="cause-takeaway" class="inner-box small"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-sm">
+          <div class="kpi-lbl" style="color: var(--error)">BUKTI 1 &middot; KAS RETRIBUSI DAERAH</div>
+          <div style="font-weight:800; font-size:18px; margin-bottom:4px;">Anjlok -42% di 2021</div>
+          <p class="small muted">Setoran retribusi Kab. Pasuruan jatuh dari <strong>Rp 51,9 M (2019)</strong> jadi <strong>Rp 34,2 M (2020)</strong> lalu <strong>Rp 30,1 M (2021)</strong>. Di Kota Pasuruan turun -11,3% saat 2020.</p>
+        </div>
+        <div class="card-sm">
+          <div class="kpi-lbl" style="color: var(--primary)">BUKTI 2 &middot; EKSPANSI MINIMARKET</div>
+          <div style="font-weight:800; font-size:18px; margin-bottom:4px;">Minimarket Naik +37%</div>
+          <p class="small muted">Di Kota Pasuruan, minimarket naik dari <strong>57 unit (2014)</strong> jadi <strong>78 unit (2025)</strong> saat pasar tradisional berkurang 13 jadi 12 (warung kelontong susut -22%). Di Kab. Pasuruan, desa berminimarket naik +31% (113 jadi 148).</p>
+        </div>
+        <div class="card-sm">
+          <div class="kpi-lbl" style="color: var(--warning)">BUKTI 3 &middot; TERHIMPIT HARGA 2 KALI</div>
+          <div style="font-weight:800; font-size:18px; margin-bottom:4px;">Inflasi Lonjak ke 6,8%</div>
+          <p class="small muted">Tahun 2020–2021 banyak PHK (pengangguran naik ke 6,3%, inflasi lesu 1,6%), lalu akhir 2022 kenaikan BBM membuat harga kebutuhan melonjak hingga <strong>6,8%</strong>!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-kecamatan" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="row-between">
+          <div>
+            <h2>Cek Kecamatan Anda: Minimarket vs Pasar Tradisional (BPS 2025)</h2>
+            <p class="small muted">Semua 28 kecamatan di Kabupaten (24) &amp; Kota Pasuruan (4). Zona Merah = minimal 5 minimarket per 1 pasar, atau tidak punya pasar.</p>
+          </div>
+          <input id="kecSearch" type="search" placeholder="Ketik nama kecamatan (mis. Pandaan)..." />
+        </div>
+        <div class="btn-group">
+          <button type="button" data-zone="ALL" class="btn zone-btn active">Semua (28)</button>
+          <button type="button" data-zone="Merah" class="btn zone-btn">Zona Merah (6)</button>
+          <button type="button" data-zone="Tertekan" class="btn zone-btn">Tertekan (3)</button>
+          <button type="button" data-zone="Waspada" class="btn zone-btn">Waspada (12)</button>
+          <button type="button" data-zone="Aman" class="btn zone-btn">Aman (7)</button>
+        </div>
+        <div id="kecList" class="kec-scroll"></div>
+      </div>
+    </section>
+
+    <section id="panel-solusi" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <h2>Simulasi Penyelamatan Pedagang Los Kota Pasuruan hingga 2029</h2>
+          <p class="small muted" style="margin-top:4px;">
+            Ramalan Facebook Prophet memperkirakan pedagang los bisa menyusut dari <strong>784 orang (2025)</strong> menjadi <strong>~465 orang (2029)</strong> jika dibiarkan. Centang langkah di bawah untuk melihat <em>ilustrasi target kebijakan</em>:
+          </p>
+        </div>
+        <div class="grid-2">
+          <label class="policy-item">
+            <input type="checkbox" class="policy-cb" data-gain="125" checked />
+            <div>
+              <div class="small" style="font-weight:700;">1. Bantu Pedagang Jualan Online &amp; QRIS</div>
+              <p class="small muted">Pesan-antar sayur &amp; sembako lewat WhatsApp, pasang QRIS, dan pelatihan Live TikTok/Shopee dibantu anak muda.</p>
+            </div>
+          </label>
+          <label class="policy-item">
+            <input type="checkbox" class="policy-cb" data-gain="110" checked />
+            <div>
+              <div class="small" style="font-weight:700;">2. Batasi Izin Minimarket Baru di 6 Zona Merah</div>
+              <p class="small muted">Perketat izin baru di Purworejo, Wonorejo, Purwosari, Bugulkidul, Sukorejo &amp; Pandaan serta jaga jarak aman dari pasar.</p>
+            </div>
+          </label>
+          <label class="policy-item">
+            <input type="checkbox" class="policy-cb" data-gain="105" />
+            <div>
+              <div class="small" style="font-weight:700;">3. Bikin Pasar Nyaman &amp; Buka Kuliner Sore</div>
+              <p class="small muted">Perbaiki los agar bersih, terang, tidak becek, parkir rapi, dan tambah wisata kuliner sore-malam agar anak muda mau datang.</p>
+            </div>
+          </label>
+          <label class="policy-item">
+            <input type="checkbox" class="policy-cb" data-gain="60" />
+            <div>
+              <div class="small" style="font-weight:700;">4. Pantau Kios Kosong &amp; Ringankan Retribusi</div>
+              <p class="small muted">Catat rutin tiap bulan jumlah lapak kosong &amp; setoran retribusi, serta beri keringanan saat harga pangan/BBM sedang melonjak.</p>
+            </div>
+          </label>
+        </div>
+        <div class="grid-3">
+          <div class="inner-box">
+            <div class="small muted">Jika Dibiarkan (Ramalan Prophet 2029)</div>
+            <div class="kpi-val" style="color: var(--error)">~465 Orang</div>
+            <div class="small muted">Turun -41% lagi dari 2025 (784 org)</div>
+          </div>
+          <div class="inner-box">
+            <div class="small muted">Ilustrasi Target Setelah Langkah Dipilih</div>
+            <div id="simResult" class="kpi-val" style="color: var(--success)">~700 Orang</div>
+            <div id="simDelta" class="small muted">+235 pedagang terselamatkan (ilustrasi)</div>
+          </div>
+          <div class="inner-box">
+            <div class="small muted">Status Target Pemulihan</div>
+            <div id="simBadge" style="font-size:16px; font-weight:800; margin:6px 0; color: var(--warning)">Bertahan / Penurunan Tertahan</div>
+            <div class="small muted">Ilustrasi target kebijakan, bukan prediksi statistik</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-sm">
+        <div class="kpi-lbl muted">CATATAN JUJUR &amp; TRANSPARAN TENTANG DATA RESMI BPS</div>
+        <ul class="small muted">
+          <li><strong>Seluruh angka 100% dari WebAPI resmi BPS</strong> Kabupaten Pasuruan (3514), Kota Pasuruan (3575), dan Provinsi Jawa Timur (3500).</li>
+          <li>Untuk <strong>Kabupaten Pasuruan</strong>, tabel jumlah pedagang pasar (Tabel 11.1) tidak terisi pada publikasi BPS 2020–2026; maka kondisi pasar Kabupaten dianalisis lewat 4 bukti resmi lain: Perputaran Ekonomi Dagang (2013–2025), Potensi Desa 24 kecamatan (2018–2025), Survei Internet &amp; Belanja Online (2015–2023), serta Setoran Retribusi Daerah (2015–2023).</li>
+          <li>Data <strong>Retribusi Daerah</strong> dianalisis hingga 2023 agar adil, karena mulai 2024 pemerintah mengubah aturan pencatatan nasional (UU HKPD) yang menggabungkan pendapatan RSUD ke pos retribusi.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SERIES_DATA = {
+      kab_dagang: {
+        title: "Kabupaten Pasuruan: Perputaran Ekonomi Dagang (Triliun Rp)",
+        sub: "Nilai nyata perputaran perdagangan resmi BPS dibanding perkiraan normal jika tidak ada COVID-19",
+        unit: "Triliun Rp",
+        years: [2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029],
+        actual: [7.58,7.90,8.32,8.91,9.55,10.14,10.74,9.73,10.62,11.36,12.01,12.55,12.98,null,null,null,null],
+        normal: [null,null,null,null,null,null,10.74,11.35,11.95,12.56,13.16,13.77,14.38,null,null,null,null],
+        forecast: [null,null,null,null,null,null,null,null,null,null,null,null,12.98,13.56,14.09,14.62,15.15],
+        lower: [null,null,null,null,null,null,null,null,null,null,null,null,12.98,13.44,13.84,14.08,14.24],
+        upper: [null,null,null,null,null,null,null,null,null,null,null,null,12.98,13.68,14.32,15.05,15.91],
+        covidRange: [2019.65, 2021.35],
+        insight: "<strong>Kesimpulan Kab. Pasuruan:</strong> Saat puncak COVID-19 tahun 2020, perputaran dagang langsung jatuh <strong>-9,35%</strong> (hilang Rp 1,61 Triliun dari seharusnya). Hingga 2025 nilainya masih tertinggal <strong>9,7%</strong> (baru pulih ~70%), dengan total kerugian 2020–2025 mencapai <strong>Rp 7,91 Triliun</strong>. Akurasi Prophet: <strong>99,4%</strong>."
+      },
+      kota_dagang: {
+        title: "Kota Pasuruan: Perputaran Ekonomi Dagang (Miliar Rp)",
+        sub: "Nilai nyata perputaran perdagangan resmi BPS dibanding perkiraan normal jika tidak ada COVID-19",
+        unit: "Miliar Rp",
+        years: [2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029],
+        actual: [1211,1277,1342,1416,1506,1603,1702,1578,1675,1806,1910,2007,2127,null,null,null,null],
+        normal: [null,null,null,null,null,null,1702,1800,1897,1995,2093,2191,2289,null,null,null,null],
+        forecast: [null,null,null,null,null,null,null,null,null,null,null,null,2127,2227,2332,2438,2544],
+        lower: [null,null,null,null,null,null,null,null,null,null,null,null,2127,2215,2292,2352,2383],
+        upper: [null,null,null,null,null,null,null,null,null,null,null,null,2127,2239,2373,2529,2693],
+        covidRange: [2019.65, 2021.35],
+        insight: "<strong>Kesimpulan Kota Pasuruan:</strong> Perdagangan menyumbang hampir 29% ekonomi Kota Pasuruan. Tahun 2020 turun <strong>-7,31%</strong> (-Rp 222 Miliar dari seharusnya). Total kerugian 2020–2025 sebesar <strong>Rp 1,16 Triliun</strong>, dan pada 2025 baru pulih <strong>~77%</strong> (masih tertinggal 7,1%). Akurasi Prophet: <strong>99,7%</strong>."
+      },
+      kota_los: {
+        title: "Kota Pasuruan: Jumlah Pedagang Los (Penjual Bahan Harian)",
+        sub: "Data resmi 4 pasar utama (Pasar Besar, Kebonagung, Karangketug, Gadingrejo) — kelompok paling terpukul",
+        unit: "Orang",
+        years: [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029],
+        actual: [849,865,1006,1077,1111,1147,947,884,944,800,784,null,null,null,null],
+        normal: [null,null,null,null,1108,1174,1239,1305,1371,1436,1502,null,null,null,null],
+        forecast: [null,null,null,null,null,null,null,null,null,null,784,692,616,540,465],
+        lower: [null,null,null,null,null,null,null,null,null,null,784,658,555,423,281],
+        upper: [null,null,null,null,null,null,null,null,null,null,784,724,674,651,635],
+        covidRange: [2020.4, 2022.3],
+        insight: "<strong>Bukti Paling Nyata:</strong> Saat PPKM Darurat 2021, <strong>200 pedagang los langsung menghilang (-17,4%)</strong> dan 388 lapak los ikut kosong. Sampai 2025 tinggal <strong>784 orang (-31,6% dari 2020; -47,8% dari tren normal)</strong>. Jika dibiarkan, Prophet meramalkan 2029 tersisa <strong>~465 orang</strong>! Akurasi: <strong>98,2%</strong>."
+      },
+      kota_total: {
+        title: "Kota Pasuruan: Total Semua Pedagang 4 Pasar Utama",
+        sub: "Gabungan pedagang ruko, los, kios, dan non-kios di Pasar Besar, Kebonagung, Karangketug & Gadingrejo",
+        unit: "Orang",
+        years: [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029],
+        actual: [2656,2725,3037,3097,3086,3144,2858,2862,3089,2648,2703,null,null,null,null],
+        normal: [null,null,null,null,3111,3213,3316,3418,3520,3622,3724,null,null,null,null],
+        forecast: [null,null,null,null,null,null,null,null,null,null,2703,2494,2335,2175,2016],
+        lower: [null,null,null,null,null,null,null,null,null,null,2703,2398,2196,1947,1672],
+        upper: [null,null,null,null,null,null,null,null,null,null,2703,2590,2471,2397,2365],
+        covidRange: [2020.4, 2022.3],
+        insight: "<strong>Total Pedagang Turun Terus:</strong> Dari puncak 3.144 orang (2020), anjlok -286 orang saat PPKM 2021 (<strong>77%</strong> pukulan langsung COVID-19). Pada 2025 tinggal <strong>2.703 orang</strong> (hilang 1.021 dari normal 3.724). Jika dibiarkan, 2029 diperkirakan tinggal <strong>~2.016 orang</strong>. Akurasi: <strong>98,3%</strong>."
+      }
+    };
+
+    const CAUSES = {
+      akut: {
+        items: [
+          { name: "1. Puncak Pandemi COVID-19 (PSBB 2020 & PPKM 2021)", pct: 76.5, color: "--error", note: "Penyebab terbesar jatuhnya pasar secara mendadak: jam buka dibatasi, warga takut keluar rumah." },
+          { name: "2. Daya Beli Lemah & PHK (Pengangguran & Kemiskinan)", pct: 9.5, color: "--warning", note: "Pengangguran naik ke 6,2%–6,3%, banyak warga menahan belanja." },
+          { name: "3. Pindah Belanja Online (HP & E-Commerce)", pct: 7.5, color: "--accent", note: "Saat pandemi orang mulai terpaksa mencoba belanja lewat HP." },
+          { name: "4. Minimarket Berjaringan (Alfamart / Indomaret)", pct: 6.5, color: "--primary", note: "Minimarket dekat rumah tetap ramai karena dianggap lebih bersih & cepat." }
+        ],
+        takeaway: "<strong>Saat Puncak Corona (2020–2021):</strong> Pandemi COVID-19 adalah <strong>pukulan terbesar (76,5%)</strong> yang membuat pasar tradisional mendadak anjlok dan banyak pedagang los tutup permanen."
+      },
+      dekade: {
+        items: [
+          { name: "1. Minimarket Menjamur (412 Unit vs 150 Pasar)", pct: 29.0, color: "--primary", note: "Penggerus jangka panjang nomor 1: di Kota Pasuruan minimarket 6,5x lebih banyak dari pasar!" },
+          { name: "2. Kebiasaan Belanja Online (9 dari 10 Rumah Berinternet)", pct: 28.3, color: "--accent", note: "Hubungan paling kuat dengan turunnya pedagang los (r = -0,81): 1 dari 3 perempuan Kota belanja online!" },
+          { name: "3. Bekas Luka Pandemi COVID-19 yang Tak Kunjung Pulih", pct: 26.8, color: "--error", note: "Pelanggan yang terlanjur pindah saat PSBB/PPKM tidak kembali lagi ke pasar tradisional." },
+          { name: "4. Harga Kebutuhan Naik & Daya Beli (BBM 2022 -> Inflasi 6,8%)", pct: 15.9, color: "--warning", note: "Kenaikan harga pangan & BBM membatasi uang belanja harian rumah tangga." }
+        ],
+        takeaway: "<strong>Sepanjang 10 Tahun (2014–2025):</strong> COVID-19 adalah pemicu jatuh yang paling keras, tetapi <strong>Minimarket (29,0%)</strong> dan <strong>Belanja Online (28,3%)</strong> adalah alasan utama kenapa pasar tradisional sulit bangkit kembali sampai 2025."
+      }
+    };
+
+    const KECAMATAN = [
+      { n:"Purworejo", w:"Kota", mini:31, pasar:2, r:15.5, z:"Merah" },
+      { n:"Wonorejo", w:"Kab", mini:11, pasar:1, r:11.0, z:"Merah" },
+      { n:"Purwosari", w:"Kab", mini:21, pasar:2, r:10.5, z:"Merah" },
+      { n:"Bugulkidul", w:"Kota", mini:7, pasar:0, r:null, z:"Merah" },
+      { n:"Sukorejo", w:"Kab", mini:21, pasar:3, r:7.0, z:"Merah" },
+      { n:"Pandaan", w:"Kab", mini:48, pasar:9, r:5.3, z:"Merah" },
+      { n:"Panggungrejo", w:"Kota", mini:28, pasar:6, r:4.7, z:"Tertekan" },
+      { n:"Gondangwetan", w:"Kab", mini:13, pasar:3, r:4.3, z:"Tertekan" },
+      { n:"Prigen", w:"Kab", mini:15, pasar:4, r:3.8, z:"Tertekan" },
+      { n:"Gadingrejo", w:"Kota", mini:12, pasar:4, r:3.0, z:"Waspada" },
+      { n:"Lumbang", w:"Kab", mini:2, pasar:0, r:null, z:"Waspada" },
+      { n:"Bangil", w:"Kab", mini:32, pasar:11, r:2.9, z:"Waspada" },
+      { n:"Beji", w:"Kab", mini:23, pasar:8, r:2.9, z:"Waspada" },
+      { n:"Tutur", w:"Kab", mini:14, pasar:5, r:2.8, z:"Waspada" },
+      { n:"Winongan", w:"Kab", mini:8, pasar:3, r:2.7, z:"Waspada" },
+      { n:"Pasrepan", w:"Kab", mini:12, pasar:5, r:2.4, z:"Waspada" },
+      { n:"Rembang", w:"Kab", mini:14, pasar:6, r:2.3, z:"Waspada" },
+      { n:"Nguling", w:"Kab", mini:10, pasar:5, r:2.0, z:"Waspada" },
+      { n:"Lekok", w:"Kab", mini:8, pasar:4, r:2.0, z:"Waspada" },
+      { n:"Kejayan", w:"Kab", mini:7, pasar:4, r:1.8, z:"Waspada" },
+      { n:"Kraton", w:"Kab", mini:18, pasar:11, r:1.6, z:"Waspada" },
+      { n:"Grati", w:"Kab", mini:15, pasar:10, r:1.5, z:"Aman" },
+      { n:"Gempol", w:"Kab", mini:25, pasar:21, r:1.2, z:"Aman" },
+      { n:"Rejoso", w:"Kab", mini:6, pasar:6, r:1.0, z:"Aman" },
+      { n:"Purwodadi", w:"Kab", mini:5, pasar:5, r:1.0, z:"Aman" },
+      { n:"Pohjentrek", w:"Kab", mini:4, pasar:5, r:0.8, z:"Aman" },
+      { n:"Tosari", w:"Kab", mini:1, pasar:3, r:0.3, z:"Aman" },
+      { n:"Puspo", w:"Kab", mini:1, pasar:4, r:0.3, z:"Aman" }
+    ];
+
+    let activeSeries = "kab_dagang";
+    let activeZone = "ALL";
+    let chartPoints = [];
+
+    const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+    function setTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("panel-" + tabId).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+      if (tabId === "cerita") requestAnimationFrame(drawChart);
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+
+    function setSeries(key) {
+      activeSeries = key;
+      const s = SERIES_DATA[key];
+      document.getElementById("chart-title").textContent = s.title;
+      document.getElementById("chart-sub").textContent = s.sub;
+      document.getElementById("series-insight").innerHTML = s.insight;
+      document.querySelectorAll(".series-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.series === key));
+      drawChart();
+    }
+    document.querySelectorAll(".series-btn").forEach(btn => btn.addEventListener("click", () => setSeries(btn.dataset.series)));
+
+    function drawChart() {
+      const canvas = document.getElementById("prophetCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 50) return;
+      const dpr = window.devicePixelRatio || 1;
+      const W = rect.width, H = 330;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
+
+      const s = SERIES_DATA[activeSeries];
+      const pad = { l: 54, r: 22, t: 24, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const allVals = [...s.actual, ...s.normal, ...s.forecast, ...s.lower, ...s.upper].filter(v => v !== null);
+      const minV = Math.min(...allVals) * 0.9, maxV = Math.max(...allVals) * 1.07;
+      const minY = s.years[0], maxY = s.years[s.years.length - 1];
+      const xOf = yr => pad.l + ((yr - minY) / (maxY - minY)) * pw;
+      const yOf = val => pad.t + ph - ((val - minV) / (maxV - minV)) * ph;
+
+      const colMuted = cssVar("--muted-foreground"), colBorder = cssVar("--border");
+      const colPrimary = cssVar("--primary"), colError = cssVar("--error"), colWarn = cssVar("--warning");
+
+      ctx.strokeStyle = colBorder; ctx.lineWidth = 1; ctx.font = "11px system-ui, sans-serif"; ctx.fillStyle = colMuted;
+      for (let i = 0; i <= 4; i++) {
+        const v = minV + ((maxV - minV) * i) / 4, y = yOf(v);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+        ctx.textAlign = "right";
+        ctx.fillText(v >= 100 ? Math.round(v).toLocaleString("id-ID") : v.toFixed(1), pad.l - 8, y + 4);
+      }
+
+      const cx1 = xOf(s.covidRange[0]), cx2 = xOf(s.covidRange[1]);
+      ctx.save(); ctx.fillStyle = colError; ctx.globalAlpha = 0.11; ctx.fillRect(cx1, pad.t, cx2 - cx1, ph); ctx.restore();
+      ctx.fillStyle = colError; ctx.font = "bold 10px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Puncak COVID-19", (cx1 + cx2) / 2, pad.t + 12);
+
+      const gapIdxs = [];
+      s.years.forEach((yr, idx) => { if (s.normal[idx] !== null && s.actual[idx] !== null) gapIdxs.push(idx); });
+      if (gapIdxs.length > 1) {
+        ctx.save(); ctx.fillStyle = colError; ctx.globalAlpha = 0.14; ctx.beginPath();
+        gapIdxs.forEach((idx, k) => k === 0 ? ctx.moveTo(xOf(s.years[idx]), yOf(s.normal[idx])) : ctx.lineTo(xOf(s.years[idx]), yOf(s.normal[idx])));
+        for (let k = gapIdxs.length - 1; k >= 0; k--) ctx.lineTo(xOf(s.years[gapIdxs[k]]), yOf(s.actual[gapIdxs[k]]));
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+
+      const fcIdxs = [];
+      s.years.forEach((yr, idx) => { if (s.forecast[idx] !== null) fcIdxs.push(idx); });
+      if (fcIdxs.length > 1) {
+        ctx.save(); ctx.fillStyle = colWarn; ctx.globalAlpha = 0.16; ctx.beginPath();
+        fcIdxs.forEach((idx, k) => k === 0 ? ctx.moveTo(xOf(s.years[idx]), yOf(s.upper[idx])) : ctx.lineTo(xOf(s.years[idx]), yOf(s.upper[idx])));
+        for (let k = fcIdxs.length - 1; k >= 0; k--) ctx.lineTo(xOf(s.years[fcIdxs[k]]), yOf(s.lower[fcIdxs[k]]));
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+
+      const drawLine = (arr, color, width, dash) => {
+        ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; if (dash) ctx.setLineDash(dash);
+        ctx.beginPath(); let st = false;
+        s.years.forEach((yr, idx) => {
+          if (arr[idx] !== null) {
+            const x = xOf(yr), y = yOf(arr[idx]);
+            if (!st) { ctx.moveTo(x, y); st = true; } else ctx.lineTo(x, y);
+          }
+        });
+        ctx.stroke(); ctx.restore();
+      };
+      drawLine(s.normal, colMuted, 2, [6, 4]);
+      drawLine(s.forecast, colWarn, 2.5, [3, 4]);
+      drawLine(s.actual, colPrimary, 3, null);
+
+      chartPoints = [];
+      s.years.forEach((yr, idx) => {
+        const x = xOf(yr);
+        if (yr % 2 === 1 || yr === maxY) {
+          ctx.fillStyle = colMuted; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(String(yr), x, H - 12);
+        }
+        if (s.actual[idx] !== null) {
+          const y = yOf(s.actual[idx]);
+          const isShock = (activeSeries.includes("dagang") && yr === 2020) || (!activeSeries.includes("dagang") && yr === 2021);
+          ctx.beginPath(); ctx.arc(x, y, isShock ? 5.5 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = isShock ? colError : colPrimary; ctx.fill();
+          chartPoints.push({ x, y, yr, actual: s.actual[idx], normal: s.normal[idx], forecast: null });
+        } else if (s.forecast[idx] !== null) {
+          const y = yOf(s.forecast[idx]);
+          ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = colWarn; ctx.fill();
+          chartPoints.push({ x, y, yr, actual: null, normal: null, forecast: s.forecast[idx], low: s.lower[idx], high: s.upper[idx] });
+        }
+      });
+    }
+
+    const canvasEl = document.getElementById("prophetCanvas"), tipEl = document.getElementById("chartTooltip");
+    canvasEl.addEventListener("mousemove", e => {
+      const rect = canvasEl.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let nearest = null, best = 28;
+      chartPoints.forEach(pt => { const d = Math.hypot(pt.x - mx, pt.y - my); if (d < best) { best = d; nearest = pt; } });
+      if (!nearest) { tipEl.classList.add("hidden"); return; }
+      const s = SERIES_DATA[activeSeries];
+      const fmt = v => v >= 100 ? Math.round(v).toLocaleString("id-ID") : v.toFixed(2).replace(".", ",");
+      let html = `<div style="font-weight:700;">Tahun ${nearest.yr}</div>`;
+      if (nearest.actual !== null) {
+        html += `<div>Kenyataan BPS: <strong>${fmt(nearest.actual)} ${s.unit}</strong></div>`;
+        if (nearest.normal !== null && nearest.yr >= 2020) {
+          const diff = nearest.actual - nearest.normal;
+          html += `<div>Seharusnya (Tanpa COVID): ${fmt(nearest.normal)} ${s.unit}</div>`;
+          html += `<div style="color:var(--error)">Selisih: <strong>${diff >= 0 ? "+" : ""}${fmt(diff)} ${s.unit}</strong></div>`;
+        }
+      } else {
+        html += `<div>Ramalan Prophet: <strong>${fmt(nearest.forecast)} ${s.unit}</strong></div>`;
+        html += `<div class="muted">Rentang: ${fmt(nearest.low)} – ${fmt(nearest.high)} ${s.unit}</div>`;
+      }
+      tipEl.innerHTML = html; tipEl.classList.remove("hidden");
+      tipEl.style.left = Math.min(Math.max(8, nearest.x + 12), rect.width - 210) + "px";
+      tipEl.style.top = Math.max(8, nearest.y - 68) + "px";
+    });
+    canvasEl.addEventListener("mouseleave", () => tipEl.classList.add("hidden"));
+
+    function renderCauses(mode) {
+      document.querySelectorAll(".cause-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === mode));
+      const data = CAUSES[mode];
+      document.getElementById("cause-bars").innerHTML = data.items.map(it => `
+        <div>
+          <div class="row-between small">
+            <span style="font-weight:700;">${it.name}</span>
+            <span style="font-weight:800; color:var(${it.color})">${it.pct.toFixed(1).replace(".", ",")}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, it.pct * 1.15)}%; background:var(${it.color});"></div></div>
+          <p class="small muted">${it.note}</p>
+        </div>
+      `).join("");
+      document.getElementById("cause-takeaway").innerHTML = data.takeaway;
+    }
+    document.querySelectorAll(".cause-btn").forEach(btn => btn.addEventListener("click", () => renderCauses(btn.dataset.mode)));
+
+    function renderKecamatan() {
+      const q = (document.getElementById("kecSearch").value || "").toLowerCase().trim();
+      document.querySelectorAll(".zone-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.zone === activeZone));
+      const filtered = KECAMATAN.filter(k => (activeZone === "ALL" || k.z === activeZone) && (!q || k.n.toLowerCase().includes(q) || k.w.toLowerCase().includes(q)));
+      const colorMap = { Merah: "--error", Tertekan: "--warning", Waspada: "--primary", Aman: "--success" };
+      const labelMap = { Merah: "Zona Merah", Tertekan: "Tertekan", Waspada: "Waspada", Aman: "Aman" };
+      const listEl = document.getElementById("kecList");
+      if (!filtered.length) { listEl.innerHTML = `<div class="small muted" style="text-align:center; padding:16px;">Kecamatan tidak ditemukan.</div>`; return; }
+      listEl.innerHTML = filtered.map(k => {
+        const ratioTxt = k.r === null ? "Tanpa Pasar Tradisional!" : `${k.r.toFixed(1).replace(".", ",")}× lebih banyak minimarket`;
+        const barPct = Math.min(100, ((k.r === null ? 11 : k.r) / 16) * 100);
+        const col = colorMap[k.z];
+        return `
+          <div class="kec-row">
+            <div style="min-width:170px;">
+              <div class="small" style="font-weight:700;">${k.n} <span class="muted" style="font-weight:400;">(${k.w}. Pasuruan)</span></div>
+              <div class="small muted">${k.mini} minimarket vs ${k.pasar} pasar</div>
+            </div>
+            <div style="flex:1; min-width:180px;">
+              <div class="bar-track" style="height:9px; background:var(--card);"><div class="bar-fill" style="width:${barPct}%; background:var(${col});"></div></div>
+              <div class="small muted">${ratioTxt}</div>
+            </div>
+            <span class="pill" style="color:var(${col}); border-color:var(${col});">${labelMap[k.z]}</span>
+          </div>
+        `;
+      }).join("");
+    }
+    document.querySelectorAll(".zone-btn").forEach(btn => btn.addEventListener("click", () => { activeZone = btn.dataset.zone; renderKecamatan(); }));
+    document.getElementById("kecSearch").addEventListener("input", renderKecamatan);
+
+    function updateSim() {
+      let gain = 0;
+      document.querySelectorAll(".policy-cb").forEach(cb => { if (cb.checked) gain += Number(cb.dataset.gain); });
+      const total = 465 + gain;
+      document.getElementById("simResult").textContent = `~${total.toLocaleString("id-ID")} Orang`;
+      document.getElementById("simDelta").textContent = gain > 0
+        ? `+${gain} pedagang terselamatkan dibanding jika dibiarkan (ilustrasi)`
+        : "Tidak ada langkah dipilih (mengikuti tren turun Prophet)";
+      const badge = document.getElementById("simBadge");
+      if (total >= 820) { badge.textContent = "Pulih & Tumbuh Kembali"; badge.style.color = "var(--success)"; }
+      else if (total >= 680) { badge.textContent = "Bertahan / Penurunan Tertahan"; badge.style.color = "var(--warning)"; }
+      else { badge.textContent = "Masih Rawan Menyusut"; badge.style.color = "var(--error)"; }
+    }
+    document.querySelectorAll(".policy-cb").forEach(cb => cb.addEventListener("change", updateSim));
+
+    window.addEventListener("resize", drawChart);
+    setTab("cerita"); setSeries("kab_dagang"); renderCauses("akut"); renderKecamatan(); updateSim();
+  </script>
+</body>
+</html>

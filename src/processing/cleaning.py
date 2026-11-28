@@ -6,7 +6,9 @@ import pandas as pd
 
 
 def deduplicate(df: pd.DataFrame) -> pd.DataFrame:
-    """Satu nilai per (kode_wilayah, tahun, indikator); prioritas sumber mengikuti fallback chain."""
+    """Satu nilai per (kode_wilayah, tahun, indikator);
+    prioritas sumber mengikuti fallback chain.
+    """
     raise NotImplementedError("Dijadwalkan pada fase ETL")
 
 

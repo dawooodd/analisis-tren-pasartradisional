@@ -5,7 +5,6 @@ from components.layout import init_page, under_construction  # noqa: I001 (boots
 init_page("Ringkasan")
 
 import streamlit as st  # noqa: E402
-
 from components.data_access import load_panel  # noqa: E402
 from components.sidebar import render_sidebar  # noqa: E402
 

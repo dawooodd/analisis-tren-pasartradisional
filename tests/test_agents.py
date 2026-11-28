@@ -21,7 +21,10 @@ class OkAgent(BaseAgent):
     name = "ok"
 
     async def fetch(self, task: AgentTask) -> FetchResult:
-        body = [{"tahun": t, "nilai": 1000.0 + t} for t in range(task.tahun_mulai, task.tahun_akhir + 1)]
+        body = [
+            {"tahun": t, "nilai": 1000.0 + t}
+            for t in range(task.tahun_mulai, task.tahun_akhir + 1)
+        ]
         return FetchResult(json.dumps(body).encode(), "https://contoh.test/data")
 
     def parse(self, payload: FetchResult, task: AgentTask) -> list[dict[str, Any]]:

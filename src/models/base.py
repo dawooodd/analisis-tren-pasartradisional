@@ -25,8 +25,9 @@ class BaseForecaster(ABC):
     name: str = "base"
 
     @abstractmethod
-    def fit(self, panel: pd.DataFrame, target: str, exog: list[str] | None = None) -> BaseForecaster:
-        ...
+    def fit(
+        self, panel: pd.DataFrame, target: str, exog: list[str] | None = None
+    ) -> BaseForecaster: ...
 
     @abstractmethod
     def predict(self, horizon: int, skenario: str = "baseline") -> ForecastResult:

@@ -4,7 +4,8 @@ Cakupan:
 - Statistik E-Commerce BPS (tingkat provinsi/kab-kota bila tersedia).
 - Google Trends (kata kunci belanja daring/live shopping per wilayah) sebagai proksi bulanan.
 
-Catatan: granularitas beberapa sumber hanya provinsi → ditandai di ETL, bukan dipaksakan ke kab/kota.
+Catatan: granularitas beberapa sumber hanya provinsi → ditandai di ETL,
+bukan dipaksakan ke kab/kota.
 """
 
 from __future__ import annotations

@@ -18,7 +18,9 @@ def choropleth(panel: pd.DataFrame, gdf, f: FilterState, animate: bool = True):
 
 
 def ecommerce_vs_lapak(panel: pd.DataFrame, f: FilterState):
-    """Dual-axis: lapak/pedagang aktif vs. indeks e-commerce, shading PSBB/PPKM, garis kontrafaktual."""
+    """Dual-axis: lapak/pedagang aktif vs. indeks e-commerce,
+    shading PSBB/PPKM, garis kontrafaktual.
+    """
     raise NotImplementedError
 
 
