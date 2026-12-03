@@ -1,5 +1,5 @@
 # =====================================================================
-# Python
+# Python & packaging
 # =====================================================================
 __pycache__/
 *.py[cod]
@@ -11,13 +11,11 @@ dist/
 pip-wheel-metadata/
 
 # =====================================================================
-# Testing, linting & type-checking
+# Testing & linting caches
 # =====================================================================
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.tox/
-.nox/
 .coverage
 .coverage.*
 coverage.xml
@@ -32,59 +30,23 @@ env/
 .env
 .env.*
 !.env.example
-.streamlit/secrets.toml
 
 # =====================================================================
-# Data
-#   raw/interim/processed dibangkitkan ulang oleh pipeline -> tidak di-commit.
-#   Pengecualian: sampel kecil untuk demo & GeoJSON batas wilayah.
+# Local pipeline data cache (dibangkitkan ulang via scripts/01..08)
 # =====================================================================
 data/raw/
 data/interim/
-data/processed/*
-data/external/*
-!data/external/geo/
-data/external/geo/*
-!data/external/geo/*.geojson
+data/processed/
 *.parquet
-*.feather
-*.h5
-*.db
-*.sqlite
-*.duckdb
-!data/processed/sample_*.parquet
 
 # =====================================================================
-# Notebooks
-# =====================================================================
-.ipynb_checkpoints/
-*.nbconvert.ipynb
-
-# =====================================================================
-# Modeling artifacts
-# =====================================================================
-mlruns/
-models_store/
-catboost_info/
-lightning_logs/
-*.pkl
-*.joblib
-*.ckpt
-
-# =====================================================================
-# Logs & run manifests
+# Logs
 # =====================================================================
 logs/
 *.log
 
 # =====================================================================
-# Scraping (Playwright)
-# =====================================================================
-playwright-report/
-test-results/
-
-# =====================================================================
-# OS / Editor
+# OS & editor
 # =====================================================================
 .DS_Store
 Thumbs.db
