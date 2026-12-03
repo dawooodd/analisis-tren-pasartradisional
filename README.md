@@ -169,27 +169,29 @@ Seluruh data diambil secara bertahap langsung dari **WebAPI resmi BPS** (`webapi
 ```text
 analisis-tren-pasartradisional/
 ├── scripts/                                    # Pipeline bertahap BPS WebAPI -> Prophet -> Visual
-│   ├── bps_parser.py                           #   Parser respons JSON BPS WebAPI
-│   ├── stage1c_complete_catalog.py             #   Tahap 1: Penemuan katalog variabel, tabel & PDF BPS
-│   ├── stage2a_fetch_dynamic_bps.py            #   Tahap 2A: Ambil data dinamis BPS (bertahap per 3 tahun)
-│   ├── stage2b_fetch_static_bps.py             #   Tahap 2B: Ambil tabel statis BPS (Susenas, PODES, Pasar)
-│   ├── stage2c_extract_bps_pdfs.py             #   Tahap 2C: Unduh & ekstrak tabel PDF publikasi BPS
-│   ├── stage3a_parse_all_market_tables.py      #   Tahap 3: Ekstraksi tabel pasar, minimarket & retribusi
-│   ├── stage4_build_master_panel.py            #   Tahap 4: Susun dataset panel 1 dekade (2013–2025)
-│   ├── stage5_prophet_analysis.py              #   Tahap 5A: Pemodelan Facebook Prophet & kontrafaktual
-│   ├── stage5b_driver_attribution.py           #   Tahap 5B: Atribusi 4 pilar penyebab & zona merah kecamatan
-│   └── stage6_generate_visuals.py              #   Tahap 6: Bangkitkan 5 grafik & poster infografis
+│   ├── bps_parser.py                           #   Modul parser respons JSON BPS WebAPI
+│   ├── 01_scan_catalog.py                      #   Tahap 01: Pemindaian katalog variabel, tabel & PDF BPS
+│   ├── 02_fetch_dynamic.py                     #   Tahap 02: Ambil data dinamis BPS (bertahap maks. 3 tahun)
+│   ├── 03_fetch_static.py                      #   Tahap 03: Ambil tabel statis BPS (Susenas, PODES, Pasar)
+│   ├── 04_extract_pdfs.py                      #   Tahap 04: Unduh & ekstrak halaman pasar dari PDF BPS
+│   ├── 05_parse_tables.py                      #   Tahap 05: Parsing tabel pasar, minimarket & retribusi
+│   ├── 06_build_panel.py                       #   Tahap 06: Susun dataset panel 1 dekade (2013–2025)
+│   ├── 07_prophet_models.py                    #   Tahap 07: Pemodelan Facebook Prophet & kontrafaktual
+│   ├── 08_driver_attribution.py                #   Tahap 08: Atribusi 4 pilar penyebab & forecast murni
+│   └── 09_generate_visuals.py                  #   Tahap 09: Bangkitkan 5 grafik & poster infografis
 ├── reports/
 │   ├── laporan_analisis_prophet_pasuruan.md    #   Laporan analitik lengkap beserta tabel data
 │   ├── infografis_interaktif.html              #   Infografis interaktif 4 tab (buka di browser)
 │   └── figures/                                #   5 grafik & poster infografis resolusi tinggi (PNG)
-├── agents/, src/, app/, config/, tests/        # Kerangka sistem EWS Jawa Timur, konfigurasi & unit test
-└── .env.example                                # Template konfigurasi BPS_API_KEY (jangan commit .env!)
+├── tests/
+│   └── test_bps_parser.py                      #   Unit test parser BPS & uji integritas pipeline/output
+├── pyproject.toml                              #   Konfigurasi proyek, dependensi terpadu, ruff & pytest
+└── .env.example                                #   Template konfigurasi BPS_API_KEY (jangan commit .env!)
 ```
 
 ### Cara Menjalankan Ulang Analisis di Komputer Anda
 
-**1. Clone repositori & pasang dependensi**
+**1. Clone repositori & pasang seluruh dependensi (cukup satu perintah)**
 
 ```powershell
 git clone https://github.com/dawooodd/analisis-tren-pasartradisional.git
@@ -197,7 +199,6 @@ cd analisis-tren-pasartradisional
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-pip install prophet pymupdf seaborn scikit-learn openpyxl lxml
 ```
 
 **2. Masukkan API Key BPS (gratis di [webapi.bps.go.id](https://webapi.bps.go.id/developer/))**
@@ -212,15 +213,15 @@ Copy-Item .env.example .env
 **3. Jalankan pipeline bertahap**
 
 ```powershell
-python scripts/stage1c_complete_catalog.py
-python scripts/stage2a_fetch_dynamic_bps.py
-python scripts/stage2b_fetch_static_bps.py
-python scripts/stage2c_extract_bps_pdfs.py
-python scripts/stage3a_parse_all_market_tables.py
-python scripts/stage4_build_master_panel.py
-python scripts/stage5_prophet_analysis.py
-python scripts/stage5b_driver_attribution.py
-python scripts/stage6_generate_visuals.py
+python scripts/01_scan_catalog.py
+python scripts/02_fetch_dynamic.py --batch all
+python scripts/03_fetch_static.py
+python scripts/04_extract_pdfs.py
+python scripts/05_parse_tables.py
+python scripts/06_build_panel.py
+python scripts/07_prophet_models.py
+python scripts/08_driver_attribution.py
+python scripts/09_generate_visuals.py
 ```
 
 **4. Jalankan pengujian & pemeriksaan kode (CI)**
