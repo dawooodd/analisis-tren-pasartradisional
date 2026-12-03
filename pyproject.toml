@@ -3,20 +3,32 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pasar-jatim-ews"
-version = "0.1.0"
-description = "Early Warning System risiko kebangkrutan pasar tradisional Jawa Timur (2014-2024)"
+name = "analisis-tren-pasartradisional"
+version = "1.0.0"
+description = "Pipeline analisis 10 tahun pasar tradisional Kabupaten & Kota Pasuruan (BPS WebAPI & Facebook Prophet)"
+readme = "README.md"
 requires-python = ">=3.10"
-dynamic = ["dependencies"]
+dependencies = [
+    "lxml>=5.2",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "prophet>=1.1",
+    "pyarrow>=16.0",
+    "pymupdf>=1.24",
+    "requests>=2.31",
+    "scikit-learn>=1.4",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.4", "mypy>=1.10", "pre-commit>=3.7", "types-PyYAML"]
+dev = [
+    "pre-commit>=3.7",
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
 
-[tool.setuptools.dynamic]
-dependencies = { file = ["requirements.txt"] }
-
-[tool.setuptools.packages.find]
-include = ["agents*", "src*"]
+[tool.setuptools]
+packages = []
 
 [tool.ruff]
 line-length = 100
@@ -25,11 +37,6 @@ target-version = "py310"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
-[tool.mypy]
-python_version = "3.10"
-ignore_missing_imports = true
-warn_unused_ignores = true
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-asyncio_mode = "auto"
+pythonpath = ["scripts"]
