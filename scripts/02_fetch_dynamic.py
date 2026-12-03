@@ -1,4 +1,4 @@
-"""Stage 2A: Staged extraction of BPS WebAPI dynamic variables (model/data).
+"""Step 02: Staged extraction of BPS WebAPI dynamic variables (model/data).
 
 Respects BPS WebAPI v1 constraints:
 - Queries `model/th` first to obtain exact `th_id` list

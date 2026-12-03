@@ -1,4 +1,4 @@
-"""Stage 1C: Fast complete scan of:
+"""Step 01: Complete BPS WebAPI catalog scan of:
 1. All 413 dynamic variables in domain 3500 (Provinsi Jawa Timur)
 2. All 307 dynamic variables in domain 3575 (Kota Pasuruan)
 3. All 396 static tables in domain 3514 (Kabupaten Pasuruan)

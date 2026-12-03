@@ -1,4 +1,4 @@
-"""Stage 2B: Fetch BPS WebAPI static tables (`view/model/statictable`) for:
+"""Step 03: Fetch BPS WebAPI static tables (`view/model/statictable`) for:
 1. Traditional market / pedagang / kios / los / minimarket tables (3575 & 3500)
 2. Household internet access & online shopping (Beli/Jual Barang/Jasa) 2015-2023 (3575 & 3500)
 Parses HTML tables cleanly and archives raw JSON + HTML + CSV.
@@ -137,7 +137,7 @@ def main() -> None:
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     parsed_ok = sum(1 for m in manifest if m["rows"] > 0)
-    print(f"\n=== Stage 2B Static Tables Complete: {parsed_ok}/{len(manifest)} parsed ===")
+    print(f"\n=== Step 03 Static Tables Complete: {parsed_ok}/{len(manifest)} parsed ===")
 
 
 if __name__ == "__main__":
