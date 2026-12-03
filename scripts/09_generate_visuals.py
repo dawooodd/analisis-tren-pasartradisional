@@ -1,4 +1,4 @@
-"""Stage 6: Generate 4 plain-language analytical figures (300 DPI) + 1 easy-to-read
+"""Step 09: Generate 4 plain-language analytical figures (300 DPI) + 1 easy-to-read
 editorial infographic poster (PNG) from verified BPS WebAPI data and Facebook Prophet outputs.
 
 All labels, titles, and callouts are written in plain, everyday Indonesian so general
