@@ -1,4 +1,4 @@
-"""Stage 4: Build clean, unified, validated 1-decade (2013-2025/2026) master panel datasets
+"""Step 06: Build clean, unified, validated 1-decade (2013-2025/2026) master panel datasets
 for Kabupaten Pasuruan (3514) and Kota Pasuruan (3575) strictly from verified BPS WebAPI
 dynamic tables, static tables, and official BPS publications.
 
@@ -8,7 +8,7 @@ Outputs:
 - data/processed/kota_pasuruan_pedagang_sarana_2015_2025.csv (direct market traders & facilities)
 - data/processed/pasuruan_pdrb_triwulan_2022_2026.csv    (quarterly trade/sector activity)
 - data/processed/jatim_inflasi_bulanan_2013_2026.csv     (monthly inflation 2013-2026)
-- data/processed/podes_kecamatan_pasuruan_2024_2025.csv  (district-level spatial hotspots)
+- data/processed/podes_kecamatan_pasuruan_2025.csv       (district-level spatial hotspots)
 """
 
 from __future__ import annotations
@@ -20,7 +20,6 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DYN_DIR = ROOT / "data" / "interim" / "bps_dynamic"
-ST_DIR = ROOT / "data" / "interim" / "bps_static"
 PROC_DIR = ROOT / "data" / "processed"
 PROC_DIR.mkdir(parents=True, exist_ok=True)
 
