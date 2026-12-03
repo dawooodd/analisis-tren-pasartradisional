@@ -1,4 +1,4 @@
-"""Stage 5: Comprehensive Facebook Prophet Modeling & Causal Driver Attribution
+"""Step 07: Comprehensive Facebook Prophet Modeling & Causal Driver Attribution
 for Traditional Markets in Kabupaten Pasuruan (3514) & Kota Pasuruan (3575).
 
 Models executed:
@@ -625,8 +625,7 @@ def run_all_prophet_models() -> dict[str, Any]:
         q_mape = q_summary[kode]["mape_pct"]
         q_amp = q_summary[kode]["seasonal_amplitude_miliar"]
         print(
-            f"  [Quarterly {label}] n={len(hist_q)}, "
-            f"MAPE={q_mape:.2f}%, Seasonal Amp={q_amp:.1f}M"
+            f"  [Quarterly {label}] n={len(hist_q)}, MAPE={q_mape:.2f}%, Seasonal Amp={q_amp:.1f}M"
         )
 
     results_summary["model4_high_freq"] = {

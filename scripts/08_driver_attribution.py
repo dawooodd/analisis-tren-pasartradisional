@@ -1,4 +1,4 @@
-"""Stage 5B: Multicollinearity-free Facebook Prophet Pure-Event Forecasts (2026-2029)
+"""Step 08: Multicollinearity-free Facebook Prophet Pure-Event Forecasts (2026-2029)
 and Quantitative Causal Attribution (COVID-19 Peak Shock vs Digital/E-Commerce vs
 Minimarket Expansion vs Purchasing-Power/Macro Stress).
 """
