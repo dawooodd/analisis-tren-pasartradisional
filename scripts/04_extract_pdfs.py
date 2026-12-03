@@ -1,4 +1,4 @@
-"""Stage 2C: Discover remaining 'Kabupaten Pasuruan Dalam Angka' (2017-2026) and
+"""Step 04: Discover remaining 'Kabupaten Pasuruan Dalam Angka' (2017-2026) and
 'Statistik Potensi Desa Kabupaten Pasuruan' publications via BPS WebAPI, download
 official BPS PDFs (Kota Pasuruan Dalam Angka, Kab. Pasuruan Dalam Angka, PODES Jatim),
 and extract exact traditional market, trader/kios/los, and minimarket tables using PyMuPDF.
@@ -265,13 +265,13 @@ def download_and_scan_pdf(item: dict[str, str]) -> dict[str, Any]:
 
 
 def main() -> None:
-    print("=== Step 2C-1: Discovering remaining Kab. Pasuruan & Jatim Dalam Angka PDFs ===")
+    print("=== Step 04-1: Discovering remaining Kab. Pasuruan & Jatim Dalam Angka PDFs ===")
     targets = collect_all_target_pdfs()
     print(f"Total target official BPS PDFs: {len(targets)}")
     for t in sorted(targets, key=lambda x: (x["tag"], x["rl_date"])):
         print(f"  [{t['tag']}] {t['rl_date']} | {t['title']}")
 
-    print("\n=== Step 2C-2: Downloading & extracting market tables from official BPS PDFs ===")
+    print("\n=== Step 04-2: Downloading & extracting market tables from official BPS PDFs ===")
     summary = []
     for t in sorted(targets, key=lambda x: (x["tag"], x["rl_date"])):
         res = download_and_scan_pdf(t)
@@ -280,7 +280,7 @@ def main() -> None:
     (EXTRACT_DIR / "pdf_extraction_manifest.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    print("\n=== Stage 2C Complete ===")
+    print("\n=== Step 04 Complete ===")
 
 
 if __name__ == "__main__":

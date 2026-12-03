@@ -1,4 +1,4 @@
-"""Stage 3A: Thorough local scan of all 35 downloaded BPS PDFs using whitespace-normalized
+"""Step 05: Thorough local scan of all 35 downloaded BPS PDFs using whitespace-normalized
 matching + coordinate-sorted table extraction, plus static CSV summary for Kab & Kota Pasuruan.
 """
 
