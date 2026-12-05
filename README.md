@@ -20,7 +20,7 @@ Repositori ini menjawab pertanyaan tersebut dengan **bukti 100% data resmi Badan
 
 ---
 
-## 🖼️ Infografis Ringkas 1 Lembar (Paham dalam 30 Detik!)
+## 🖼️ Infografis Ringkas 1 Lembar
 
 ![Infografis 10 Tahun Pasar Tradisional Kabupaten dan Kota Pasuruan](reports/figures/fig5_infografis_lengkap_pasar_pasuruan.png)
 
@@ -28,7 +28,7 @@ Repositori ini menjawab pertanyaan tersebut dengan **bukti 100% data resmi Badan
 
 ---
 
-## ⚡ Inti Temuan dalam 1 Menit
+## ⚡ Inti Temuan 
 
 Kalau Anda tidak punya banyak waktu, ini **4 fakta paling penting** dari data resmi BPS Pasuruan:
 
